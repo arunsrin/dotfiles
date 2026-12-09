@@ -1,4 +1,4 @@
-# win/initial_setup.ps1
+﻿# win/initial_setup.ps1
 #
 # Automated Windows setup script for modern CLI tooling.
 # Equivalent of initial_setup.sh for Windows.
@@ -183,6 +183,14 @@ if (Test-Path "$DotfilesRoot\.config\starship.toml") {
     Info "starship.toml  ->  $starshipDir\starship.toml"
 }
 
+# wezterm config
+$weztermDest = "$HOME\.config\wezterm"
+New-Item -ItemType Directory -Force $weztermDest | Out-Null
+if (Test-Path "$DotfilesRoot\.config\wezterm\wezterm.lua") {
+    Copy-Item "$DotfilesRoot\.config\wezterm\wezterm.lua" "$weztermDest\wezterm.lua" -Force
+    Info "wezterm.lua    ->  $weztermDest\wezterm.lua"
+}
+
 # neovim config
 $nvimDest = "$env:LOCALAPPDATA\nvim"
 New-Item -ItemType Directory -Force $nvimDest | Out-Null
@@ -325,7 +333,7 @@ if (Test-Path $wtSettings) {
 # ---------------------------------------------------------------------------
 Write-Host "`nSetup complete!" -ForegroundColor Green
 Write-Host "Next steps:"
-Write-Host "1. Launch Windows Terminal and select the 'PowerShell 7' profile."
-Write-Host "2. Read win/README.md for keybindings, aliases, and tool reference."
+Write-Host "1. Launch WezTerm (recommended) or Windows Terminal with the 'PowerShell 7' profile."
+Write-Host "2. Read win/wezterm.md for WezTerm pane tiling, workspaces, and keybindings, and win/README.md for CLI tools."
 Write-Host "3. First nvim launch will automatically install plugins via lazy.nvim."
 Write-Host "4. If using native Windows SSH keys, ensure core.sshCommand is set in ~/.gitconfig.personal.`n"
