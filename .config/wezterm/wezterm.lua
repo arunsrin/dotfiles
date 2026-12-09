@@ -332,11 +332,15 @@ end)
 
 -- -----------------------------------------------------------------------------
 -- 6. Keybindings
---    Leader = Ctrl+Space (reliable on Windows; preserves Ctrl+A for Emacs & PSReadLine!)
+--    Leader = Ctrl+Shift+Space (leaves Ctrl+Space free for voice-to-text, Ctrl+A free for Emacs/PSReadLine)
 -- -----------------------------------------------------------------------------
-config.leader = { key = 'Space', mods = 'CTRL', timeout_milliseconds = 2000 }
+config.leader = { key = 'Space', mods = 'CTRL|SHIFT', timeout_milliseconds = 2000 }
 
 config.keys = {
+  -- Unbind default Ctrl+Shift+Space -> QuickSelect so Ctrl+Shift+Space acts cleanly as Leader
+  { key = 'phys:Space', mods = 'CTRL|SHIFT', action = act.DisableDefaultAssignment },
+  { key = 'f', mods = 'ALT|SHIFT', action = act.QuickSelect },
+
   -- --- Clipboard & Search (ported from Windows Terminal) ---
   -- Smart Ctrl+C: copy selection if active, otherwise send SIGINT (Ctrl+C)
   {
@@ -435,13 +439,11 @@ config.keys = {
   },
   { key = 'Tab', mods = 'LEADER', action = act.ActivateLastTab },
 
-  -- --- Theme, Copy Mode, Quick Select & Literal Leader ---
+  -- --- Theme, Copy Mode & Quick Select ---
   { key = 't', mods = 'LEADER', action = wezterm.action_callback(cycle_color_scheme) },
   { key = '[', mods = 'LEADER', action = act.ActivateCopyMode },
   { key = 'c', mods = 'LEADER', action = act.ActivateCopyMode },
   { key = 'f', mods = 'LEADER', action = act.QuickSelect },
-  -- Double-tap Ctrl+Space to send a literal Ctrl+Space to the running program
-  { key = 'Space', mods = 'LEADER|CTRL', action = act.SendKey { key = 'Space', mods = 'CTRL' } },
 }
 
 config.key_tables = {
@@ -498,7 +500,7 @@ config.mouse_bindings = {
 }
 
 -- -----------------------------------------------------------------------------
--- 8. Quick Select Patterns (Ctrl+Shift+Space or Leader+f)
+-- 8. Quick Select Patterns (Alt+Shift+F or Leader+f)
 --    Added ON TOP of WezTerm defaults (URLs, git SHAs, paths, IPs, UUIDs).
 --    Uses Rust regex syntax; escape backslashes in Lua strings (e.g. '\\d').
 -- -----------------------------------------------------------------------------

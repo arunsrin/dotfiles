@@ -25,13 +25,13 @@ Every setting from your Windows Terminal configuration (`settings.json` and `Ter
 | **Find** | `Ctrl+Shift+F` | `Ctrl+Shift+F` (`Search`) |
 | **Auto-Split Pane** | `Alt+Shift+D` (`split: auto`, `duplicate`) | `Alt+Shift+D` (splits horizontally if wider, vertically if taller) |
 
-> **Why the Leader key is `Ctrl+Space` instead of `Ctrl+A`:** Your `.tmux.conf` uses `Ctrl+A`, **but** both Emacs (`C-a`) and PowerShell `PSReadLine` Emacs mode (`Ctrl+A`) rely on `Ctrl+A` to jump to the start of a line. Using **`Ctrl+Space`** as the WezTerm Leader key is reliable on Windows and keeps `Ctrl+A`, `Ctrl+E`, `Ctrl+K`, `Ctrl+R`, and `Ctrl+T` completely conflict-free. (Tap `Ctrl+Space` twice to send a literal `Ctrl+Space` if ever needed.)
+> **Why the Leader key is `Ctrl+Shift+Space` instead of `Ctrl+A`:** Your `.tmux.conf` uses `Ctrl+A`, **but** both Emacs (`C-a`) and PowerShell `PSReadLine` Emacs mode (`Ctrl+A`) rely on `Ctrl+A` to jump to the start of a line (and `Ctrl+Space` is reserved for voice-to-text). Using **`Ctrl+Shift+Space`** as the WezTerm Leader key keeps all shell/app shortcuts conflict-free.
 
 ---
 
 ## 2. Pane Tiling, Switching & Resizing
 
-You can manage panes either with **direct chords** (no leader) or with **`Leader` (`Ctrl+Space`)** tmux-style sequences (2s timeout; `LEADER` badge appears in the top-right status bar).
+You can manage panes either with **direct chords** (no leader) or with **`Leader` (`Ctrl+Shift+Space`)** tmux-style sequences (2s timeout; `LEADER` badge appears in the top-right status bar).
 
 ### Splitting & Closing Panes
 
@@ -87,7 +87,7 @@ Workspaces are named collections of tabs and pane layouts inside one WezTerm ins
 - <kbd>Leader</kbd> <kbd>w</kbd>: Fuzzy-find and switch between active workspaces.
 - The active workspace (`ws:default`) is always displayed in the top-right status bar.
 
-### 2. Quick Select & Custom Patterns (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> or <kbd>Leader</kbd> <kbd>f</kbd>)
+### 2. Quick Select & Custom Patterns (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> or <kbd>Leader</kbd> <kbd>f</kbd>)
 Scans all visible text in the pane and tags matches with a 1–2 letter hint. Press the hint letters to copy the match straight to your clipboard — zero mouse dragging required.
 
 **Built-in defaults** already match URLs, git commit SHAs, Unix paths, IPv4/IPv6 addresses, and UUIDs. Your [`wezterm.lua`](../.config/wezterm/wezterm.lua) adds explicit & extra patterns on top:
