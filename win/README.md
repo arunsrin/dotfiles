@@ -32,7 +32,8 @@ To replicate this exact setup on another Windows machine (ARM64 or x64):
 - **Config Files**:
   - Starship: `~/.config/starship.toml`
   - Neovim: `~/AppData/Local/nvim`
-  - Terminal Settings: Windows Terminal with `FiraCode Nerd Font` and `PowerShell 7` profile.
+  - WezTerm: `~/.config/wezterm/wezterm.lua` (see [WezTerm Startup & Cheat-Sheet Guide](wezterm.md))
+  - Windows Terminal: `FiraCode Nerd Font` and `PowerShell 7` profile (`win/Terminal_settings.json`)
 - **Python Virtualenvs**: `~/venvs/misc` (Python 3.13 via `uv`).
 
 ---
