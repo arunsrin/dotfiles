@@ -18,6 +18,7 @@ end
 -- -----------------------------------------------------------------------------
 config.automatically_reload_config = true
 config.scrollback_lines = 10000
+config.status_update_interval = 250
 config.check_for_updates = false
 
 -- Launch full screen on startup (Alt+Enter toggles out; swap ToggleFullScreen
@@ -331,9 +332,9 @@ end)
 
 -- -----------------------------------------------------------------------------
 -- 6. Keybindings
---    Leader = Ctrl+\ (phys:Backslash for Windows key translation; preserves Ctrl+A for Emacs & PSReadLine!)
+--    Leader = Ctrl+Space (reliable on Windows; preserves Ctrl+A for Emacs & PSReadLine!)
 -- -----------------------------------------------------------------------------
-config.leader = { key = 'phys:Backslash', mods = 'CTRL', timeout_milliseconds = 1200 }
+config.leader = { key = 'Space', mods = 'CTRL', timeout_milliseconds = 2000 }
 
 config.keys = {
   -- --- Clipboard & Search (ported from Windows Terminal) ---
@@ -439,8 +440,8 @@ config.keys = {
   { key = '[', mods = 'LEADER', action = act.ActivateCopyMode },
   { key = 'c', mods = 'LEADER', action = act.ActivateCopyMode },
   { key = 'f', mods = 'LEADER', action = act.QuickSelect },
-  -- Double-tap Ctrl+\ to send a literal Ctrl+\ to the running program
-  { key = 'phys:Backslash', mods = 'LEADER|CTRL', action = act.SendKey { key = '\\', mods = 'CTRL' } },
+  -- Double-tap Ctrl+Space to send a literal Ctrl+Space to the running program
+  { key = 'Space', mods = 'LEADER|CTRL', action = act.SendKey { key = 'Space', mods = 'CTRL' } },
 }
 
 config.key_tables = {

@@ -25,13 +25,13 @@ Every setting from your Windows Terminal configuration (`settings.json` and `Ter
 | **Find** | `Ctrl+Shift+F` | `Ctrl+Shift+F` (`Search`) |
 | **Auto-Split Pane** | `Alt+Shift+D` (`split: auto`, `duplicate`) | `Alt+Shift+D` (splits horizontally if wider, vertically if taller) |
 
-> **Why the Leader key is `Ctrl+\` instead of `Ctrl+A`:** Your `.tmux.conf` uses `Ctrl+A`, **but** both Emacs (`C-a`) and PowerShell `PSReadLine` Emacs mode (`Ctrl+A`) rely on `Ctrl+A` to jump to the start of a line. Using **`Ctrl+\`** as the WezTerm Leader key keeps `Ctrl+A`, `Ctrl+E`, `Ctrl+K`, `Ctrl+R`, and `Ctrl+T` completely conflict-free. (Tap `Ctrl+\` twice to send a literal `Ctrl+\` if ever needed.)
+> **Why the Leader key is `Ctrl+Space` instead of `Ctrl+A`:** Your `.tmux.conf` uses `Ctrl+A`, **but** both Emacs (`C-a`) and PowerShell `PSReadLine` Emacs mode (`Ctrl+A`) rely on `Ctrl+A` to jump to the start of a line. Using **`Ctrl+Space`** as the WezTerm Leader key is reliable on Windows and keeps `Ctrl+A`, `Ctrl+E`, `Ctrl+K`, `Ctrl+R`, and `Ctrl+T` completely conflict-free. (Tap `Ctrl+Space` twice to send a literal `Ctrl+Space` if ever needed.)
 
 ---
 
 ## 2. Pane Tiling, Switching & Resizing
 
-You can manage panes either with **direct chords** (no leader) or with **`Leader` (`Ctrl+\`)** tmux-style sequences (1.2s timeout; `LEADER` badge appears in the top-right status bar).
+You can manage panes either with **direct chords** (no leader) or with **`Leader` (`Ctrl+Space`)** tmux-style sequences (2s timeout; `LEADER` badge appears in the top-right status bar).
 
 ### Splitting & Closing Panes
 
