@@ -332,13 +332,11 @@ end)
 
 -- -----------------------------------------------------------------------------
 -- 6. Keybindings
---    Leader = Ctrl+Shift+Space (leaves Ctrl+Space free for voice-to-text, Ctrl+A free for Emacs/PSReadLine)
+--    Leader = Ctrl+B (tmux default; reliable with CapsLock->Ctrl, zero Windows/shell clashes)
 -- -----------------------------------------------------------------------------
-config.leader = { key = 'Space', mods = 'CTRL|SHIFT', timeout_milliseconds = 2000 }
+config.leader = { key = 'b', mods = 'CTRL', timeout_milliseconds = 2000 }
 
 config.keys = {
-  -- Unbind default Ctrl+Shift+Space -> QuickSelect so Ctrl+Shift+Space acts cleanly as Leader
-  { key = 'phys:Space', mods = 'CTRL|SHIFT', action = act.DisableDefaultAssignment },
   { key = 'f', mods = 'ALT|SHIFT', action = act.QuickSelect },
 
   -- --- Clipboard & Search (ported from Windows Terminal) ---
@@ -439,11 +437,13 @@ config.keys = {
   },
   { key = 'Tab', mods = 'LEADER', action = act.ActivateLastTab },
 
-  -- --- Theme, Copy Mode & Quick Select ---
+  -- --- Theme, Copy Mode, Quick Select & Literal Leader ---
   { key = 't', mods = 'LEADER', action = wezterm.action_callback(cycle_color_scheme) },
   { key = '[', mods = 'LEADER', action = act.ActivateCopyMode },
   { key = 'c', mods = 'LEADER', action = act.ActivateCopyMode },
   { key = 'f', mods = 'LEADER', action = act.QuickSelect },
+  -- Double-tap Ctrl+B to send a literal Ctrl+B (e.g. Emacs backward-char)
+  { key = 'b', mods = 'LEADER|CTRL', action = act.SendKey { key = 'b', mods = 'CTRL' } },
 }
 
 config.key_tables = {
@@ -500,7 +500,7 @@ config.mouse_bindings = {
 }
 
 -- -----------------------------------------------------------------------------
--- 8. Quick Select Patterns (Alt+Shift+F or Leader+f)
+-- 8. Quick Select Patterns (Ctrl+Shift+Space, Alt+Shift+F, or Leader+f)
 --    Added ON TOP of WezTerm defaults (URLs, git SHAs, paths, IPs, UUIDs).
 --    Uses Rust regex syntax; escape backslashes in Lua strings (e.g. '\\d').
 -- -----------------------------------------------------------------------------
